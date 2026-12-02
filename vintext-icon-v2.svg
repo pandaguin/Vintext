@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Vintext app icon</title>
+  <desc id="desc">A crisp stepped phosphor-green V glowing on a deep black CRT screen.</desc>
+
+  <defs>
+    <radialGradient id="screen" cx="50%" cy="45%" r="72%">
+      <stop offset="0" stop-color="#07140a"/>
+      <stop offset="0.52" stop-color="#030905"/>
+      <stop offset="1" stop-color="#010302"/>
+    </radialGradient>
+
+    <linearGradient id="phosphor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7ffc2"/>
+      <stop offset="0.12" stop-color="#78ff8c"/>
+      <stop offset="0.58" stop-color="#58ff72"/>
+      <stop offset="1" stop-color="#2cdb4b"/>
+    </linearGradient>
+
+    <radialGradient id="glass" cx="50%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.045"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.012"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.14"/>
+    </radialGradient>
+
+    <pattern id="scanlines" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="4" fill="#ffffff" fill-opacity="0.025"/>
+      <rect y="4" width="8" height="4" fill="#000000" fill-opacity="0.09"/>
+    </pattern>
+
+    <filter id="ambient-glow" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+
+    <filter id="near-glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+
+    <clipPath id="v-clip">
+      <path d="M216 238H360V318H400V398H440V478H480V558H544V478H584V398H624V318H664V238H808V342H752V422H712V502H672V582H632V662H592V742H552V822H472V742H432V662H392V582H352V502H312V422H272V342H216Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Near-black screen with a faint pool of phosphor light. -->
+  <rect width="1024" height="1024" fill="url(#screen)"/>
+  <ellipse cx="512" cy="516" rx="316" ry="366" fill="#45ff64" fill-opacity="0.035" filter="url(#ambient-glow)"/>
+
+  <!-- Two restrained bloom layers leave the core crisp at small sizes. -->
+  <path d="M216 238H360V318H400V398H440V478H480V558H544V478H584V398H624V318H664V238H808V342H752V422H712V502H672V582H632V662H592V742H552V822H472V742H432V662H392V582H352V502H312V422H272V342H216Z"
+        fill="#4dff68" fill-opacity="0.20" filter="url(#ambient-glow)"/>
+  <path d="M216 238H360V318H400V398H440V478H480V558H544V478H584V398H624V318H664V238H808V342H752V422H712V502H672V582H632V662H592V742H552V822H472V742H432V662H392V582H352V502H312V422H272V342H216Z"
+        fill="#52ff6d" fill-opacity="0.62" filter="url(#near-glow)"/>
+
+  <!-- Main stepped mark. -->
+  <path d="M216 238H360V318H400V398H440V478H480V558H544V478H584V398H624V318H664V238H808V342H752V422H712V502H672V582H632V662H592V742H552V822H472V742H432V662H392V582H352V502H312V422H272V342H216Z"
+        fill="url(#phosphor)"/>
+
+  <!-- Scanline modulation is clipped to the light-emitting glyph. -->
+  <g clip-path="url(#v-clip)">
+    <rect x="190" y="220" width="644" height="620" fill="url(#scanlines)"/>
+    <rect x="222" y="246" width="574" height="3" fill="#ffffff" fill-opacity="0.30"/>
+    <rect x="474" y="750" width="76" height="3" fill="#ffffff" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Very subtle curved-glass finish and edge falloff. -->
+  <rect width="1024" height="1024" fill="url(#glass)"/>
+  <rect x="4" y="4" width="1016" height="1016" rx="218" fill="none" stroke="#63ff7b" stroke-opacity="0.025" stroke-width="8"/>
+</svg>
